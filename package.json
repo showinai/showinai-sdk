@@ -1,0 +1,35 @@
+{
+  "name": "@showinai/sdk",
+  "version": "1.0.0",
+  "description": "Zero-dependency JavaScript SDK for ShowInAI — AI search visibility, GEO/SEO audits, AI video generation, and social media scheduling & posting API",
+  "homepage": "https://www.showinai.com/features/mcp-indexnow-integrations/",
+  "keywords": [
+    "showinai",
+    "social-media-api",
+    "social-media-scheduling-api",
+    "social-media-posting-api",
+    "ai-seo",
+    "geo",
+    "ai-visibility",
+    "ai-video"
+  ],
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
