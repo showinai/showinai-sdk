@@ -1,6 +1,6 @@
 # @showinai/sdk
 
-Zero-dependency JavaScript & TypeScript SDK for the [ShowInAI Public API](https://www.showinai.com/features/mcp-indexnow-integrations/) — track 4-engine AI search visibility (ChatGPT, Perplexity, Gemini, Google AI Overviews), run technical GEO audits, generate AI short videos, and auto post across 28+ social and blog channels.
+Zero-dependency JavaScript & TypeScript SDK for the [ShowInAI Public API](https://www.showinai.com/features/mcp-indexnow-integrations/) — track 4-engine AI search visibility (ChatGPT, Perplexity, Gemini, Google AI Overviews), run technical GEO audits, generate AI short videos, and auto post across 25+ social and blog channels.
 
 ## Installation
 
@@ -17,16 +17,23 @@ const client = new ShowInAiClient({
   apiKey: process.env.SHOWINAI_API_KEY,
 });
 
-// List connected channels
-const channels = await client.listChannels();
+// List connected publishing channels (check `supports_draft` per channel)
+const channels = await client.listPublishChannels();
 
-// Publish draft-first across multiple platforms
+// Save draft-first on blog/CMS channels that support drafts (`supports_draft: true`)
 await client.publishContent({
-  channels: ["linkedin", "x", "medium", "devto"],
+  channels: ["medium", "devto"],
   title: "How to Audit AI Search Visibility",
   body: "# Summary\nCheck /llms.txt, robots.txt, and JSON-LD schema.",
   canonical_url: "https://yourdomain.com/guides/ai-visibility/",
   draft: true,
+});
+
+// Publish directly on social channels (`supports_draft: false` rejects `draft: true` with 422)
+await client.publishContent({
+  channels: ["linkedin", "x"],
+  body: "Audit AI search visibility: check /llms.txt, robots.txt, and JSON-LD schema. https://yourdomain.com/guides/ai-visibility/",
+  draft: false,
 });
 ```
 
